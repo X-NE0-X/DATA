@@ -10,7 +10,7 @@
 
 ## Zenodo connection
 
-The repository owner supplies a production Zenodo personal access token with `deposit:write` in the Actions secret `ZENODO_TOKEN`. The workflow authenticates only on the current main revision in a separate job. It does not publish records, create GitHub releases or issue reviewer links. Whole-repository release archiving is unnecessary.
+The repository owner supplies a production Zenodo personal access token with `deposit:write` in the Actions secret `ZENODO_TOKEN` or `ZENODO`. The workflow authenticates only on the current main revision in a separate job. It does not publish records, create GitHub releases or issue reviewer links. Whole-repository release archiving is unnecessary.
 
 On first upload, the draft uses closed file access so the authors can review the licensing terms before publication. The GitHub copy is public. In [My uploads](https://zenodo.org/me/uploads), check creators, rights, license, file visibility and the publication date. Publishing is a separate action by the owner. After publication, run `sync-doi`.
 

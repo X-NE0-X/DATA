@@ -85,7 +85,7 @@ jobs:
         id: deposit
         env:
           MODE: ${{ inputs.mode }}
-          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN || secrets.ZENODO }}
         run: python3 -B tools/zenodo.py "$PAPER" "$MODE"
 
   link:
