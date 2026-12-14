@@ -1,0 +1,20 @@
+{
+  "title": "Pricing Advice When Buyers Can Act on Their Own",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Ma, Yiming"
+    },
+    {
+      "name": "Chen, Xinyu"
+    }
+  ],
+  "description": "Replication code for the pricing, production and portfolio examples. Includes aggregate cell statistics, fitted portfolios, fee schedules, a public filing index and reference results. The source and monthly return series are excluded. The input preparation script rebuilds the required panel from files obtained directly from the Kenneth R. French Data Library.",
+  "keywords": [
+    "Information pricing",
+    "Disclosure",
+    "Portfolio choice"
+  ],
+  "archive": "PricingAdvice_Replication.zip",
+  "files": 26
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Buying the Noise in a Rival's Forecast",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Ma, Yiming"
+    },
+    {
+      "name": "Chen, Xinyu"
+    }
+  ],
+  "description": "Constructed market examples for the information and contracting results. The package contains exact finite checks, C++17 region certificates, and recorded reference outputs. All numerical inputs come from theoretical examples.",
+  "keywords": [
+    "Information economics",
+    "Forecast noise",
+    "Contract theory"
+  ],
+  "archive": "ForecastNoise_Replication.zip",
+  "files": 24
+}

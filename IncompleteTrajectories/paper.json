@@ -1,0 +1,20 @@
+{
+  "title": "Learning to Predict from Incomplete Trajectories under Absolute Regularity",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Chen, Xinyu"
+    },
+    {
+      "name": "Ma, Yiming"
+    }
+  ],
+  "description": "Finite calculations for prediction from incomplete trajectories. The archive includes the learner, coupling and binary-law checks, exact risk calculations, verification logs and scripts for the two figures. The examples are generated from the mathematical constructions in the paper.",
+  "keywords": [
+    "Statistical learning",
+    "Absolute regularity",
+    "Incomplete trajectories"
+  ],
+  "archive": "IncompleteTrajectories_Replication.zip",
+  "files": 15
+}

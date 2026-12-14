@@ -1,0 +1,20 @@
+{
+  "title": "What Does Cross-Impact Reveal About Private Information?",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Ma, Yiming"
+    },
+    {
+      "name": "Chen, Xinyu"
+    }
+  ],
+  "description": "Synthetic market calculations and checks of published cross-impact moments from Back and Crotty (2015). Includes public table entries, constructed examples, numerical certificates, three sets of plot coordinates and reference output. The underlying trade-level panel is not included.",
+  "keywords": [
+    "Cross-impact",
+    "Market microstructure",
+    "Private information"
+  ],
+  "archive": "CrossImpact_Replication.zip",
+  "files": 32
+}

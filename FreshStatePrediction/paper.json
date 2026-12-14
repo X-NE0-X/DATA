@@ -1,0 +1,20 @@
+{
+  "title": "When Do Unlabeled States Improve Markov Prediction?",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Chen, Xinyu"
+    },
+    {
+      "name": "Ma, Yiming"
+    }
+  ],
+  "description": "Finite checks of Markov prediction with unlabeled states, including exact matching counts, stationary-state comparisons and fixed-start examples. The archive includes the figure calculation, plotting program and reference plot. The examples require no external observations.",
+  "keywords": [
+    "Markov prediction",
+    "Unlabeled data",
+    "Minimax risk"
+  ],
+  "archive": "FreshStatePrediction_Replication.zip",
+  "files": 6
+}

@@ -4,7 +4,7 @@
 
 | Operation | Effect |
 | --- | --- |
-| `verify` | Check package integrity and save a downloadable Actions artifact. DeliverForecast also runs the seven comparisons in its verifier. |
+| `verify` | Check package integrity and save a downloadable Actions artifact. The eight indexed papers also run the checks listed below. |
 | `draft` | Stage one ZIP in a private Zenodo draft. The workflow compares the remote size and MD5 with the local package. An identical rerun reuses the draft. |
 | `sync-doi` | Check the file and version of an already published record and commit its version DOI to the index. A draft or reserved DOI is never advertised. |
 
@@ -24,3 +24,18 @@ The generated paper identifier in Zenodo keywords keeps each paper's version his
 4. Run `python tools/package.py PaperName` from the repository root. The result is in `build/PaperName/`. Only the selected paper's archive is sent to Zenodo. Files committed to this repository are public immediately.
 
 [Zenodo REST API](https://developers.zenodo.org/) · [Versioning](https://help.zenodo.org/docs/deposit/manage-versions/)
+
+## Checks run before a draft upload
+
+The archive job uses a fresh runner. It never runs paper code with the Zenodo token. The verification job checks all files in each ZIP and runs the following calculations in a separate temporary directory.
+
+| Paper | Check scope |
+| --- | --- |
+| CrossImpact | 19 scripts, including 55 PASS lines and figure coordinates. The optional external journal PDF is excluded. |
+| DeliverForecast | Seven approval, settlement, bargaining and joint comparisons in verify.py. |
+| ForecastArchive | Both tables and the archive solutions are regenerated and checked against the supplied S1 inputs. |
+| ForecastNoise | The Python driver compares all finite checks with the reference log. The four longer C++ region checks are available separately in the archive. |
+| FreshStatePrediction | Finite examples and regeneration of the allocation plot. |
+| IncompleteTrajectories | Four sets of checks against the supplied logs and regeneration of both figures. |
+| PricingAdvice | Six theoretical examples and the fee audit. Historical replay requires monthly data from the original provider. |
+| RenewalPrediction | The appendix driver checks finite cases and records new timings. |

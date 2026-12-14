@@ -1,0 +1,20 @@
+{
+  "title": "What Can a Return Forecast Guarantee After the Spread? Sharp trading bounds from an unordered forecast archive",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Ma, Yiming"
+    },
+    {
+      "name": "Chen, Xinyu"
+    }
+  ],
+  "description": "Supplement S1 contains 1,413 dated foreign-exchange forecasts and closing prices for seven contracts, transaction-cost scenarios, linear-program solutions and reference tables. The archived forecast outputs suffice to reconstruct the analysis without a trained model.",
+  "keywords": [
+    "Forecast archives",
+    "Trading costs",
+    "Partial identification"
+  ],
+  "archive": "ForecastArchive_Replication.zip",
+  "files": 17
+}

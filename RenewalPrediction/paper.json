@@ -1,0 +1,20 @@
+{
+  "title": "Polynomial-Time Minimax Prediction for Stationary Renewal Processes",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Chen, Xinyu"
+    },
+    {
+      "name": "Ma, Yiming"
+    }
+  ],
+  "description": "Reproducibility materials for Appendix A of Polynomial-Time Minimax Prediction for Stationary Renewal Processes (arXiv:2611.01430). The archive includes the renewal predictor, an exhaustive finite check, and reference results for prefix masses, normalization and computational growth. No training data or external observations are required.",
+  "keywords": [
+    "Renewal processes",
+    "Sequential prediction",
+    "Minimax risk"
+  ],
+  "archive": "RenewalPrediction_Replication.zip",
+  "files": 5
+}
