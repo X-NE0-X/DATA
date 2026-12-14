@@ -1,0 +1,111 @@
+name: Paper archive
+run-name: ${{ inputs.paper || 'DeliverForecast' }} · ${{ inputs.mode || 'verify' }}
+on:
+  workflow_dispatch:
+    inputs:
+      paper:
+        description: Paper directory
+        required: true
+        default: DeliverForecast
+        type: string
+      mode:
+        description: Verify locally, stage a private draft, or link a published DOI
+        required: true
+        type: choice
+        default: verify
+        options:
+          - verify
+          - draft
+          - sync-doi
+  push:
+    branches: [main]
+    paths-ignore:
+      - README.md
+      - .github/ARCHIVING.md
+
+permissions:
+  contents: read
+
+concurrency:
+  group: paper-${{ inputs.paper || 'DeliverForecast' }}
+  cancel-in-progress: false
+
+env:
+  PAPER: ${{ inputs.paper || 'DeliverForecast' }}
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Test isolation, integrity and draft handling
+        run: python -m unittest discover -s tools -p 'test_*.py' -v
+      - name: Build and verify the paper archive
+        run: python tools/package.py "$PAPER"
+      - name: Reproduce seven numerical checks
+        if: env.PAPER == 'DeliverForecast'
+        run: |
+          python -m zipfile -e build/DeliverForecast/DeliverForecast_Replication.zip "$RUNNER_TEMP/replay"
+          cmp DeliverForecast/requirements.txt "$RUNNER_TEMP/replay/requirements.txt"
+          cd "$RUNNER_TEMP/replay"
+          python -m pip install --only-binary=:all: -r requirements.txt
+          python -B verify.py
+      - name: Save verified ZIP and SHA-256
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ env.PAPER }}-replication
+          path: build/${{ env.PAPER }}/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
+  zenodo:
+    needs: verify
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && (inputs.mode == 'draft' || inputs.mode == 'sync-doi')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      doi: ${{ steps.deposit.outputs.doi }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Require the current main revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+      - name: Check or stage one paper on Zenodo
+        id: deposit
+        env:
+          MODE: ${{ inputs.mode }}
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+        run: python3 -B tools/zenodo.py "$PAPER" "$MODE"
+
+  link:
+    needs: zenodo
+    if: inputs.mode == 'sync-doi' && needs.zenodo.outputs.doi != ''
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Link the published version in the index
+        env:
+          DOI: ${{ needs.zenodo.outputs.doi }}
+        run: |
+          python3 tools/link.py "$PAPER" "$DOI"
+          if ! git diff --quiet -- README.md; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add -- README.md
+            git commit -m "Link published record for $PAPER"
+            git push origin HEAD:refs/heads/main
+          fi

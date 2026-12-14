@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.zip -text -filter -diff -merge
+*.npz -text -filter -diff -merge
+*.npy -text -filter -diff -merge
+*.pdf -text -filter -diff -merge
+**/files/** -text -filter

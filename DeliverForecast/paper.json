@@ -1,0 +1,23 @@
+{
+  "title": "Can a Fund Deliver a Forecast?",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Ma, Yiming",
+      "affiliation": "Independent Researcher, Hong Kong"
+    },
+    {
+      "name": "Chen, Xinyu",
+      "affiliation": "Department of Applied Mathematics, The Hong Kong Polytechnic University"
+    }
+  ],
+  "description": "Replication data and code for the article and its Internet Appendix. The package includes calculation scripts, transformed inputs, numerical results, a source inventory and an independent check of the main approval comparisons. The equity sample covers 1,204 months from July 1926 through October 2026. The option price exercise uses 108 month-ends from 2017 through 2025. Manager calls and investor positions are hypothetical or constructed from public returns. Original third-party source files are excluded.",
+  "keywords": [
+    "Delegated investment",
+    "Portfolio choice",
+    "Information design",
+    "Performance fees"
+  ],
+  "archive": "DeliverForecast_Replication.zip",
+  "files": 143
+}
